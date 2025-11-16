@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Controle de Arquivos em Lote → CSV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <h1>Controle de Arquivos em Lote</h1>
+      <p class="lead">Defina elementos delimitadores para nomes de arquivos padronizados e exporte para CSV.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Fonte dos Arquivos</h2>
+      <div class="controls-row">
+        <button id="btn-paste" class="btn active" aria-pressed="true">Colar lista</button>
+        <button id="btn-files" class="btn">Selecionar arquivos</button>
+        <input id="file-input" type="file" multiple aria-label="Selecionar arquivos" style="display:none">
+      </div>
+      
+      <div id="paste-container">
+        <label for="paste-area" class="sr-only">Cole aqui uma lista de nomes de arquivos (um por linha)</label>
+        <textarea id="paste-area" placeholder="Cole aqui uma lista de nomes de arquivos (um por linha)"></textarea>
+        <div class="file-count" id="file-count">0 arquivos carregados</div>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Área para arrastar arquivos">
+        <div class="drop-content">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          <p>Arraste arquivos aqui ou <strong>clique para selecionar</strong></p>
+          <small>Suporta múltiplos arquivos de uma vez</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Configurações de Delimitadores</h2>
+      <div class="grid">
+        <label for="delimiter">Tipo de Delimitador</label>
+        <select id="delimiter" aria-label="Tipo de delimitador">
+          <option value="_">Underline (_)</option>
+          <option value="-">Hífen (-)</option>
+          <option value=" ">Espaço</option>
+          <option value=".">Ponto (.)</option>
+          <option value=",">Vírgula (,)</option>
+          <option value="tab">Tabulação</option>
+          <option value="custom">Personalizado</option>
+        </select>
+
+        <div id="custom-delim-container" class="hidden">
+          <label for="custom-delim">Delimitador Personalizado</label>
+          <input id="custom-delim" type="text" placeholder="Ex: ; ou | ou #">
+        </div>
+
+        <label for="trim">Remover espaços em branco</label>
+        <div class="checkbox-container">
+          <input id="trim" type="checkbox" checked aria-label="Remover espaços em branco">
+          <span class="checkmark"></span>
+        </div>
+
+        <label for="quote">Forçar aspas em todos os campos</label>
+        <div class="checkbox-container">
+          <input id="quote" type="checkbox" checked aria-label="Forçar aspas em todos os campos">
+          <span class="checkmark"></span>
+        </div>
+
+        <label for="header-row">Cabeçalho das colunas</label>
+        <input id="header-row" type="text" placeholder="Ex: Projeto, Versão, Tipo, Data" aria-label="Nomes das colunas (opcional)">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Pré-visualização</h2>
+      <div class="preview-header">
+        <span id="preview-info">Nenhum arquivo carregado</span>
+        <button id="clear-all" class="btn-text" style="display:none">Limpar tudo</button>
+      </div>
+      <div id="preview" class="preview" aria-live="polite">
+        <div class="empty-state">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          <p>Adicione arquivos para ver a pré-visualização</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="generate" class="btn primary" disabled>Gerar CSV</button>
+        <button id="copy-clipboard" class="btn" disabled>Copiar CSV</button>
+        <a id="download-link" class="btn" download="arquivos.csv" style="display:none">Baixar CSV</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Feito para otimizar seu fluxo de trabalho com arquivos em lote</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
